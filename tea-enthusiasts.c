@@ -34,6 +34,14 @@ sem_t supplier_sem[NUM_INGREDIENTS]; // wakes supplier i
 sem_t available_sem[NUM_INGREDIENTS]; // wake waiting enthusiasts
 int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i 
 
+//
+void *supplier(void *arg){
+    int *id_ptr = (int *)arg;
+    int id = *id_ptr; // grab int id_prt points to
+    printf("Supplier of %s started\n", ingredients[id]);
+    return NULL;
+}
+
 
 int main(void){
     printf("CS 370 Project 5 - Tea Enthusiast Problem - Solved by Jesse Arias\n");
@@ -50,6 +58,16 @@ int main(void){
     for(int i = 0; i < 9; i++){
         printf("Ingredient name: %s\n", ingredients[i]);
     }
+
+    //created two arrays to hold one spot for each supplier
+    int suppliers_id[NUM_SUPPLIERS]; 
+    pthread_t supplier_threads[NUM_SUPPLIERS];
+
+    for(int i = 0; i < NUM_SUPPLIERS; i++){
+        suppliers_id[i] = i;
+        pthread_create(&supplier_threads[i], NULL, supplier, &suppliers_id[i]);
+    }
+
     return 0;
 }
 
