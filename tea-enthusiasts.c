@@ -38,7 +38,7 @@ int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i
 void *supplier(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr; // grab int id_prt points to
-    printf("Supplier of %s started\n", ingredients[id]);
+    printf("Supplier of %s initialized with %d\n", ingredients[id], INITIAL_POUCHES);
     return NULL;
 }
 
