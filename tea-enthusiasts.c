@@ -75,12 +75,17 @@ void *enthusiasts(void *arg){
         }
 
         // printing recipes
+        bool first_ingredient = true; // to allow for the comma to print only when necessary
         pthread_mutex_lock(&mutex); // only one thread can print its recipe line at a time
         printf("Enthusiast %d recipe %d/%d: ", enthusiast_num, i, num_recipes);
 
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k] == true){
-                printf(" %s, ", ingredients[k]);
+                if(first_ingredient == false){
+                    printf(", ");
+                }
+                printf("%s", ingredients[k]);
+                first_ingredient = false;
             }
             // come back
             // for(int c = 0; c < INITIAL_POUCHES; c++){
