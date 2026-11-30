@@ -107,9 +107,9 @@ void *enthusiasts(void *arg){
                     waiting[k]++; 
                     pthread_mutex_unlock(&mutex); // unlock so the supplier can go in
                     sem_post((&supplier_sem[k])); //wake up supplier
-                    printf("Supplier of %s woke up to restock", ingredients[k]);
+                    printf("Supplier of %s woke up to restock\n", ingredients[k]);
                     sem_wait((&available_sem[k])); // sleep until restocked
-                    printf("Supplier added %d %s pouches to the table (now %d)", waiting[k], ingredients[k], pouches[k]);
+                    printf("Supplier added %d %s pouches to the table (now %d)\n", waiting[k], ingredients[k], pouches[k]);
                     pthread_mutex_lock(&mutex); // lock again to continue;
                 }
                 pouches[k]--; // decrement remaining pouches
