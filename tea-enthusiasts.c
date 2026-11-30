@@ -46,6 +46,7 @@ void *supplier(void *arg){
 void *enthusiasts(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr;
+    int enthusiast_num = id + 1; // tracker for the current enthusiast
 
     unsigned int seed = time(NULL) + id; // random seed per thread
     int num_recipes = 1;
@@ -74,18 +75,20 @@ void *enthusiasts(void *arg){
         }
 
         // printing recipes
-        int curr_enth = id + 1;
-        printf("Enthusiast %d recipe %d/%d: ", curr_enth, i, num_recipes);
+        pthread_mutex_lock(&mutex); // only one thread can print its recipe line at a time
+        printf("Enthusiast %d recipe %d/%d: ", enthusiast_num, i, num_recipes);
 
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k] == true){
                 printf(" %s, ", ingredients[k]);
             }
-            for(int c = 0; c < INITIAL_POUCHES; c++){
-                printf("Enthusiast %d took %s (%d left)\n", curr_enth, ingredients[k], INITIAL_POUCHES - 1);
-            }
+            // come back
+            // for(int c = 0; c < INITIAL_POUCHES; c++){
+            //     printf("Enthusiast %d took %s (%d left)\n", curr_enth, ingredients[k], INITIAL_POUCHES - 1);
+            // }
         }
         printf("\n");
+        pthread_mutex_unlock(&mutex); // allow next thread to continue
     }
     return NULL;
 }
