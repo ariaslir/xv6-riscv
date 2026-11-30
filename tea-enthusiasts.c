@@ -34,7 +34,7 @@ sem_t supplier_sem[NUM_INGREDIENTS]; // wakes supplier i
 sem_t available_sem[NUM_INGREDIENTS]; // wake waiting enthusiasts
 int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i 
 
-//
+// confirm the threads are starting
 void *supplier(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr; // grab int id_prt points to
@@ -63,9 +63,15 @@ int main(void){
     int suppliers_id[NUM_SUPPLIERS]; 
     pthread_t supplier_threads[NUM_SUPPLIERS];
 
+    // looping through each created supplier
     for(int i = 0; i < NUM_SUPPLIERS; i++){
         suppliers_id[i] = i;
         pthread_create(&supplier_threads[i], NULL, supplier, &suppliers_id[i]);
+    }
+
+    // need to join threads to make main wait and have all ingreadierns print
+    for(int i = 0; i < NUM_SUPPLIERS; i++){
+        pthread_join(&supplier_threads[i], NULL);
     }
 
     return 0;
