@@ -47,6 +47,7 @@ void *enthusiasts(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr;
     printf("Enthusiast %d started\n", id + 1);
+    return NULL;
 }
 
 
@@ -95,7 +96,7 @@ int main(void){
     for(int i = 0; i < NUM_ENTHUSIASTS; i++){
         pthread_join(enthusiast_threads[i], NULL);
         if(i == NUM_ENTHUSIASTS - 1){
-            printf("All enthusiasts done.");
+            printf("All enthusiasts done.\n");
         }
     }
 
