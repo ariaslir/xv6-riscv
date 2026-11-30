@@ -74,14 +74,15 @@ void *enthusiasts(void *arg){
         }
 
         // printing recipes
+
+        printf("Enthusiast %d recipe %d/%d: ", id + 1, i, num_recipes);
+
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k] == true){
-                printf("Enthusiast %d recipe %d/%d: %s\n", id + 1, i, num_recipes, ingredients[k]);
+                printf(" %s, ", ingredients[k]);
             }
         }
     }
-    
-    printf("Enthusiast %d started\n", id + 1);
     return NULL;
 }
 
