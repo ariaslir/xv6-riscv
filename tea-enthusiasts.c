@@ -71,7 +71,7 @@ int main(void){
 
     // need to join threads to make main wait and have all ingreadierns print
     for(int i = 0; i < NUM_SUPPLIERS; i++){
-        pthread_join(&supplier_threads[i], NULL);
+        pthread_join(supplier_threads[i], NULL);
     }
 
     return 0;
