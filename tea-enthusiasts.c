@@ -82,7 +82,7 @@ void *enthusiasts(void *arg){
                 printf(" %s, ", ingredients[k]);
             }
             for(int c = 0; c < INITIAL_POUCHES; c++){
-                printf("Enthusiast %d took %s (%d left)", curr_enth, ingredients[k], INITIAL_POUCHES - 1);
+                printf("Enthusiast %d took %s (%d left)\n", curr_enth, ingredients[k], INITIAL_POUCHES - 1);
             }
         }
         printf("\n");
