@@ -82,6 +82,7 @@ void *enthusiasts(void *arg){
                 printf(" %s, ", ingredients[k]);
             }
         }
+        printf("\n");
     }
     return NULL;
 }
