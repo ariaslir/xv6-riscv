@@ -13,8 +13,10 @@
 #define NUM_SUPPLIERS 9
 #define NUM_ENTHUSIASTS 18
 #define INITIAL_POUCHES 4
+#define NUM_TEAS 3
+#define NUM_OTHERS 6
 
-const char *ingredients[9] = {
+const char *ingredients[NUM_INGREDIENTS] = {
     "white leaf",
     "green leaf", 
     "oolong tea leaf",
@@ -25,8 +27,6 @@ const char *ingredients[9] = {
     "spice",
     "dried berries"
 };
-
-
 
 int pouches[NUM_INGREDIENTS]; // number of ingrediants
 pthread_mutex_t mutex; // mutex: guards pouch
@@ -46,6 +46,37 @@ void *supplier(void *arg){
 void *enthusiasts(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr;
+
+    unsigned int seed = time(NULL) + id; // random seed per thread
+    int num_recipes = 1;
+    //set random pick of teas
+    for(int i = 1; i <= num_recipes; i++){
+        bool chosen[NUM_INGREDIENTS] = {false}; // to reset every recipe
+        int num_teas = rand_r(&seed) % 2 + 1; // at least 1 at most 2
+
+        for(int j = 0; j < num_teas; j++){
+            int index;
+            do{
+                index = rand_r(&seed) % NUM_TEAS;// choose one random tea
+            }
+            while(chosen[index]);// checks if its already picked
+            chosen[index] = true; // else mark it picked
+        }
+
+        int num_others = rand_r(&seed) % 4 + 1;
+        for(int others = 0;  others < num_others; others++){
+            int oth_index;
+            do{
+                oth_index = rand_r(&seed) % NUM_OTHERS + 3;
+            }
+            while(chosen[oth_index]);
+            chosen[oth_index] = true;
+        }
+
+        // printing recipes
+        printf("Enthusiast %d recipe %d/%d: \n", id + 1, i, num_recipes);
+    }
+    
     printf("Enthusiast %d started\n", id + 1);
     return NULL;
 }
@@ -62,11 +93,6 @@ int main(void){
         sem_init(&available_sem[i], 0, 0); // nobody gets awoken yet
     }
 
-    // just to ensure the access was correct and can print out the names
-    for(int i = 0; i < 9; i++){
-        printf("Ingredient name: %s\n", ingredients[i]);
-    }
-
     //created two arrays to hold one spot for each supplier
     // SUPPLIERS
     int suppliers_id[NUM_SUPPLIERS]; 
@@ -76,11 +102,6 @@ int main(void){
     for(int i = 0; i < NUM_SUPPLIERS; i++){
         suppliers_id[i] = i;
         pthread_create(&supplier_threads[i], NULL, supplier, &suppliers_id[i]);
-    }
-
-    // need to join threads to make main wait and have all ingreadierns print
-    for(int i = 0; i < NUM_SUPPLIERS; i++){
-        pthread_join(supplier_threads[i], NULL);
     }
 
     // ENTHUSIASTS
