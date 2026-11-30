@@ -102,6 +102,16 @@ void *enthusiasts(void *arg){
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k]){
                 pthread_mutex_lock(&mutex); // to print one line at a time
+                // using a while statement to allow continuous checks rather than one check when pouches is at 0
+                while(pouches[k] == 0){
+                    waiting[k]++; 
+                    pthread_mutex_unlock(&mutex); // unlock so the supplier can go in
+                    sem_post((&supplier_sem[k])); //wake up supplier
+                    printf("Supplier of %s woke up to restock", ingredients[k]);
+                    sem_wait((&available_sem[k])); // sleep until restocked
+                    printf("Supplier added %d %s pouches to the table (now %d)", waiting[k], ingredients[k], pouches[k]);
+                    pthread_mutex_lock(&mutex); // lock again to continue;
+                }
                 pouches[k]--; // decrement remaining pouches
                 printf("Enthusiast %d took %s (%d left)\n", enthusiast_num, ingredients[k], pouches[k]);
                 pthread_mutex_unlock(&mutex);
@@ -110,6 +120,8 @@ void *enthusiasts(void *arg){
         pthread_mutex_lock(&mutex);
         printf("\033[0;92mEnthusiast %d prepared tea %d/%d\033[0m\n", enthusiast_num, i, num_recipes);
         pthread_mutex_unlock(&mutex);
+        //wait a random amount of time to drink the tea
+        usleep(rand_r(&seed) % 5000);
     }
     return NULL;
 }
@@ -138,7 +150,6 @@ int main(void){
     }
 
     // ENTHUSIASTS
-    // testing same as above
     int enthusiast_id[NUM_ENTHUSIASTS];
     pthread_t enthusiast_threads[NUM_ENTHUSIASTS];
 
