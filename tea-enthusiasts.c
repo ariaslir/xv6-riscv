@@ -98,6 +98,16 @@ void *enthusiasts(void *arg){
         printf("\033[0;92mEnthusiast %d prepared tea %d/%d\033[0m\n", enthusiast_num, i, num_recipes);
 
         pthread_mutex_unlock(&mutex); // allow next thread to continue
+        
+        // taking one pouch of a chosen ingredient
+        for(int k = 0; k < NUM_INGREDIENTS; k++){
+            if(chosen[k]){
+                pthread_mutex_lock(&mutex); // to print one line at a time
+                pouches[k]--; // decrement remaining pouches
+                printf("Enthusiast %d took %s (%d left)\n", enthusiast_num, ingredients[k], pouches[k]);
+                pthread_mutex_unlock(&mutex);
+            }
+        }
     }
     return NULL;
 }
