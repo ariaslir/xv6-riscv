@@ -94,11 +94,6 @@ void *enthusiasts(void *arg){
                 first_ingredient = false;
             }
         }
-        printf("\n");
-        printf("\033[0;92mEnthusiast %d prepared tea %d/%d\033[0m\n", enthusiast_num, i, num_recipes);
-
-        pthread_mutex_unlock(&mutex); // allow next thread to continue
-        
         // taking one pouch of a chosen ingredient
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k]){
@@ -108,6 +103,10 @@ void *enthusiasts(void *arg){
                 pthread_mutex_unlock(&mutex);
             }
         }
+        printf("\n");
+        printf("\033[0;92mEnthusiast %d prepared tea %d/%d\033[0m\n", enthusiast_num, i, num_recipes);
+
+        pthread_mutex_unlock(&mutex); // allow next thread to continue
     }
     return NULL;
 }
