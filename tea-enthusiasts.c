@@ -38,6 +38,7 @@ int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i
 void *supplier(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr; // grab int id_prt points to
+    // for now testing output
     printf("Supplier of %s initialized with %d\n", ingredients[id], INITIAL_POUCHES);
     return NULL;
 }
@@ -54,9 +55,11 @@ void *enthusiasts(void *arg){
     for(int i = 1; i <= num_recipes; i++){
         bool chosen[NUM_INGREDIENTS] = {false}; // to reset every recipe
         int num_teas = rand_r(&seed) % 2 + 1; // at least 1 at most 2
-
+        
+        //picking 1-2 unique teas
         for(int j = 0; j < num_teas; j++){
             int index;
+            // ensuring they are not chosen
             do{
                 index = rand_r(&seed) % NUM_TEAS;// choose one random tea
             }
@@ -65,8 +68,10 @@ void *enthusiasts(void *arg){
         }
 
         int num_others = rand_r(&seed) % 4 + 1;
+        //pick 1 - 4 unique ingredients
         for(int others = 0;  others < num_others; others++){
             int oth_index;
+            // keep going until we get one that is not chosen
             do{
                 oth_index = rand_r(&seed) % NUM_OTHERS + 3;
             }
@@ -79,6 +84,7 @@ void *enthusiasts(void *arg){
         pthread_mutex_lock(&mutex); // only one thread can print its recipe line at a time
         printf("Enthusiast %d recipe %d/%d: ", enthusiast_num, i, num_recipes);
 
+        // prints each chosen ingredient
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k] == true){
                 if(first_ingredient == false){
@@ -87,17 +93,11 @@ void *enthusiasts(void *arg){
                 printf("%s", ingredients[k]);
                 first_ingredient = false;
             }
-            // come back
-            // for(int c = 0; c < INITIAL_POUCHES; c++){
-            //     printf("Enthusiast %d took %s (%d left)\n", curr_enth, ingredients[k], INITIAL_POUCHES - 1);
-            // }
         }
         printf("\n");
         printf("\033[0;92mEnthusiast %d prepared tea %d/%d\033[0m\n", enthusiast_num, i, num_recipes);
 
         pthread_mutex_unlock(&mutex); // allow next thread to continue
-
-        
     }
     return NULL;
 }
