@@ -74,12 +74,15 @@ void *enthusiasts(void *arg){
         }
 
         // printing recipes
-
-        printf("Enthusiast %d recipe %d/%d: ", id + 1, i, num_recipes);
+        int curr_enth = id + 1;
+        printf("Enthusiast %d recipe %d/%d: ", curr_enth, i, num_recipes);
 
         for(int k = 0; k < NUM_INGREDIENTS; k++){
             if(chosen[k] == true){
                 printf(" %s, ", ingredients[k]);
+            }
+            for(int c = 0; c < INITIAL_POUCHES; c++){
+                printf("Enthusiast %d took %s (%d left)", curr_enth, ingredients[k], INITIAL_POUCHES - 1);
             }
         }
         printf("\n");
