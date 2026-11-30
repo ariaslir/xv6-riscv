@@ -42,6 +42,13 @@ void *supplier(void *arg){
     return NULL;
 }
 
+// confirm enthusiasts are starting
+void *enthusiasts(void *arg){
+    int *id_ptr = (int *)arg;
+    int id = *id_ptr;
+    printf("Enthusiast %d started\n", id + 1);
+}
+
 
 int main(void){
     printf("CS 370 Project 5 - Tea Enthusiast Problem - Solved by Jesse Arias\n");
@@ -60,6 +67,7 @@ int main(void){
     }
 
     //created two arrays to hold one spot for each supplier
+    // SUPPLIERS
     int suppliers_id[NUM_SUPPLIERS]; 
     pthread_t supplier_threads[NUM_SUPPLIERS];
 
@@ -72,6 +80,23 @@ int main(void){
     // need to join threads to make main wait and have all ingreadierns print
     for(int i = 0; i < NUM_SUPPLIERS; i++){
         pthread_join(supplier_threads[i], NULL);
+    }
+
+    // ENTHUSIASTS
+    // testing same as above
+    int enthusiast_id[NUM_ENTHUSIASTS];
+    pthread_t enthusiast_threads[NUM_ENTHUSIASTS];
+
+    for(int i = 0; i < NUM_ENTHUSIASTS; i++){
+        enthusiast_id[i] = i;
+        pthread_create(&enthusiast_threads[i], NULL, enthusiasts, &enthusiast_id[i]);
+    }
+
+    for(int i = 0; i < NUM_ENTHUSIASTS; i++){
+        pthread_join(enthusiast_threads[i], NULL);
+        if(i == NUM_ENTHUSIASTS - 1){
+            printf("All enthusiasts done.");
+        }
     }
 
     return 0;
