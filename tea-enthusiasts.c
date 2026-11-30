@@ -93,7 +93,11 @@ void *enthusiasts(void *arg){
             // }
         }
         printf("\n");
+        printf("\033[0;92mEnthusiast %d prepared tea %d/%d\033[0m\n", enthusiast_num, i, num_recipes);
+
         pthread_mutex_unlock(&mutex); // allow next thread to continue
+
+        
     }
     return NULL;
 }
