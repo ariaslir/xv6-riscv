@@ -48,7 +48,7 @@ void *supplier(void *arg){
         pthread_mutex_lock(&mutex);
         printf("Supplier of %s woke up to restock", ingredients[id]);
 
-        int restock_amount = (rand() % 10) + 1;
+        int restock_amount = (rand_r(&seed) % 10) + 1;
         pouches[id] += restock_amount;
 
         printf("Supplier added %d %s pouches to the table (now %d)", restock_amount, ingredients[id], restock_amount);
