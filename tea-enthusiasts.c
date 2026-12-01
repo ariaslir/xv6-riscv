@@ -40,8 +40,6 @@ void *supplier(void *arg){
     int id = *id_ptr; // grab int id_prt points to
     unsigned int seed = time(NULL) + id;
 
-    printf("Supplier of %s initialized with %d pouches\n", ingredients[id], INITIAL_POUCHES);
-
     //forever running loop to allow all enthusiasts to finish
     while(true){
         sem_wait(&supplier_sem[id]); // sleep until an enthusiast wakes it up
@@ -64,7 +62,6 @@ void *supplier(void *arg){
     return NULL;
 }
 
-// confirm enthusiasts are starting
 void *enthusiasts(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr;
@@ -155,7 +152,10 @@ int main(void){
         waiting[i] = 0;
         sem_init(&supplier_sem[i], 0, 0); //suppliers start asleep
         sem_init(&available_sem[i], 0, 0); // nobody gets awoken yet
+        printf("Supplier of %s initialized with %d pouches\n", ingredients[id], INITIAL_POUCHES);
     }
+    
+    printf("\n"); // to have space between supplier output and enthusiasts output
 
     //created two arrays to hold one spot for each supplier
     // SUPPLIERS
@@ -186,9 +186,4 @@ int main(void){
 
     return 0;
 }
-
-
-
-
-
 
