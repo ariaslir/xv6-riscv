@@ -55,8 +55,9 @@ void *supplier(void *arg){
         
         for(int i = 1; i < waiting[id]; i++){
             sem_post(&available_sem[id]);
-            waiting[id] = 0;
         }
+        waiting[id] = 0;
+
         pthread_mutex_unlock(&mutex);
     }
 }
