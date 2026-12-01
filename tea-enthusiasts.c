@@ -46,12 +46,12 @@ void *supplier(void *arg){
         sem_wait(&supplier_sem[id]); // sleep until an enthusiast wakes it up
 
         pthread_mutex_lock(&mutex);
-        printf("Supplier of %s woke up to restock", ingredients[id]);
+        printf("Supplier of %s woke up to restock\n", ingredients[id]);
 
         int restock_amount = (rand_r(&seed) % 10) + 1;
         pouches[id] += restock_amount;
 
-        printf("Supplier added %d %s pouches to the table (now %d)", restock_amount, ingredients[id], restock_amount);
+        printf("Supplier added %d %s pouches to the table (now %d)\n", restock_amount, ingredients[id], restock_amount);
         
         for(int i = 0; i < waiting[id]; i++){
             sem_post(&available_sem[id]);
