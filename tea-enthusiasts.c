@@ -165,7 +165,10 @@ int main(void){
     // looping through each created supplier
     for(int i = 0; i < NUM_SUPPLIERS; i++){
         suppliers_id[i] = i;
-        pthread_create(&supplier_threads[i], NULL, supplier, &suppliers_id[i]);
+        if(pthread_create(&supplier_threads[i], NULL, supplier, &suppliers_id[i]) != 0){
+            perror("pthread_create");
+            exit(1);
+        }
     }
 
     // ENTHUSIASTS
@@ -174,7 +177,10 @@ int main(void){
 
     for(int i = 0; i < NUM_ENTHUSIASTS; i++){
         enthusiast_id[i] = i;
-        pthread_create(&enthusiast_threads[i], NULL, enthusiasts, &enthusiast_id[i]);
+        if(pthread_create(&enthusiast_threads[i], NULL, enthusiasts, &enthusiast_id[i]) != 0){
+            perror("pthread_create");
+            exit(1);
+        }
     }
 
     for(int i = 0; i < NUM_ENTHUSIASTS; i++){
