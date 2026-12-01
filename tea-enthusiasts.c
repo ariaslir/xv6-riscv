@@ -51,7 +51,7 @@ void *supplier(void *arg){
         int restock_amount = (rand_r(&seed) % 10) + 1;
         pouches[id] += restock_amount;
 
-        printf("Supplier added %d %s pouches to the table (now %d)\n", restock_amount, ingredients[id], pouches[id]);
+        printf("\033[0;31m Supplier added %d %s pouches to the table (now %d)\033[0m\n", restock_amount, ingredients[id], pouches[id]);
         
         for(int i = 0; i < waiting[id]; i++){
             sem_post(&available_sem[id]);
