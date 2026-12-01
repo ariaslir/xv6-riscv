@@ -152,7 +152,7 @@ int main(void){
         waiting[i] = 0;
         sem_init(&supplier_sem[i], 0, 0); //suppliers start asleep
         sem_init(&available_sem[i], 0, 0); // nobody gets awoken yet
-        printf("Supplier of %s initialized with %d pouches\n", ingredients[id], INITIAL_POUCHES);
+        printf("Supplier of %s initialized with %d pouches\n", ingredients[i], INITIAL_POUCHES);
     }
     
     printf("\n"); // to have space between supplier output and enthusiasts output
