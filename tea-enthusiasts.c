@@ -38,9 +38,9 @@ int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i
 void *supplier(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr; // grab int id_prt points to
-    unsigned int seed = time(NULL);
+    unsigned int seed = time(NULL) + id;
     // for now testing output
-    printf("Supplier of %s initialized with %d\n", ingredients[id], INITIAL_POUCHES);
+    printf("Supplier of %s initialized with %d pouches\n", ingredients[id], INITIAL_POUCHES);
 
     while(true){
         sem_wait(&supplier_sem[id]); // sleep until an enthusiast wakes it up
@@ -51,15 +51,16 @@ void *supplier(void *arg){
         int restock_amount = (rand_r(&seed) % 10) + 1;
         pouches[id] += restock_amount;
 
-        printf("Supplier added %d %s pouches to the table (now %d)\n", restock_amount, ingredients[id], restock_amount);
+        printf("Supplier added %d %s pouches to the table (now %d)\n", restock_amount, ingredients[id], pouches[id]);
         
-        for(int i = 1; i < waiting[id]; i++){
+        for(int i = 0; i < waiting[id]; i++){
             sem_post(&available_sem[id]);
         }
         waiting[id] = 0;
 
         pthread_mutex_unlock(&mutex);
     }
+    return NULL;
 }
 
 // confirm enthusiasts are starting
