@@ -34,31 +34,32 @@ sem_t supplier_sem[NUM_INGREDIENTS]; // wakes supplier i
 sem_t available_sem[NUM_INGREDIENTS]; // wake waiting enthusiasts
 int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i 
 
-// confirm the threads are starting
+// restock ingredients
 void *supplier(void *arg){
     int *id_ptr = (int *)arg;
     int id = *id_ptr; // grab int id_prt points to
     unsigned int seed = time(NULL) + id;
-    // for now testing output
+
     printf("Supplier of %s initialized with %d pouches\n", ingredients[id], INITIAL_POUCHES);
 
+    //forever running loop to allow all enthusiasts to finish
     while(true){
         sem_wait(&supplier_sem[id]); // sleep until an enthusiast wakes it up
 
-        pthread_mutex_lock(&mutex);
+        pthread_mutex_lock(&mutex); 
         printf("Supplier of %s woke up to restock\n", ingredients[id]);
-
+        //add a random amount 1-10 pouches
         int restock_amount = (rand_r(&seed) % 10) + 1;
         pouches[id] += restock_amount;
 
-        printf("\033[0;31m Supplier added %d %s pouches to the table (now %d)\033[0m\n", restock_amount, ingredients[id], pouches[id]);
-        
+        printf("\033[0;31mSupplier added %d %s pouches to the table (now %d)\033[0m\n", restock_amount, ingredients[id], pouches[id]);
+        // wake up every enthusiast waiting on selected ingredient
         for(int i = 0; i < waiting[id]; i++){
             sem_post(&available_sem[id]);
         }
-        waiting[id] = 0;
+        waiting[id] = 0; // all waiters have been signaled, reset for the selected ingredient
 
-        pthread_mutex_unlock(&mutex);
+        pthread_mutex_unlock(&mutex); // continue
     }
     return NULL;
 }
@@ -70,7 +71,7 @@ void *enthusiasts(void *arg){
     int enthusiast_num = id + 1; // tracker for the current enthusiast
 
     unsigned int seed = time(NULL) + id; // random seed per thread
-    int num_recipes = 1;
+    int num_recipes = rand_r(&seed) %11 + 15; // now getting 15-25 recipes
     //set random pick of teas
     for(int i = 1; i <= num_recipes; i++){
         bool chosen[NUM_INGREDIENTS] = {false}; // to reset every recipe
@@ -146,7 +147,7 @@ void *enthusiasts(void *arg){
 
 
 int main(void){
-    printf("CS 370 Project 5 - Tea Enthusiast Problem - Solved by Jesse Arias\n");
+    printf("CS 370 Project 5 - Tea Enthusiast Problem - Solved by Jesse Arias\n\n");
 
     pthread_mutex_init(&mutex, NULL);
     for(int i = 0; i < NUM_INGREDIENTS; i++){
