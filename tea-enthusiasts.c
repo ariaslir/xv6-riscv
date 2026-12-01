@@ -91,7 +91,7 @@ void *enthusiasts(void *arg){
             int oth_index;
             // keep going until we get one that is not chosen
             do{
-                oth_index = rand_r(&seed) % NUM_OTHERS + 3;
+                oth_index = rand_r(&seed) % NUM_OTHERS + NUM_TEAS;
             }
             while(chosen[oth_index]);
             chosen[oth_index] = true;
