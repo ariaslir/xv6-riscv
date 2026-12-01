@@ -59,8 +59,6 @@ void *supplier(void *arg){
         }
         pthread_mutex_unlock(&mutex);
     }
-
-    return NULL;
 }
 
 // confirm enthusiasts are starting
