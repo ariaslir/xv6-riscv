@@ -53,7 +53,7 @@ void *supplier(void *arg){
 
         printf("Supplier added %d %s pouches to the table (now %d)\n", restock_amount, ingredients[id], restock_amount);
         
-        for(int i = 0; i < waiting[id]; i++){
+        for(int i = 1; i < waiting[id]; i++){
             sem_post(&available_sem[id]);
             waiting[id] = 0;
         }
