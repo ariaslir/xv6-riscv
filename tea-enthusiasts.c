@@ -37,7 +37,7 @@ int waiting[NUM_INGREDIENTS]; // number of enthusiasts waiting on i
 // restock ingredients
 void *supplier(void *arg){
     int *id_ptr = (int *)arg;
-    int id = *id_ptr; // grab int id_prt points to
+    int id = *id_ptr; // suppliers ingredient index
     unsigned int seed = time(NULL) + id;
 
     //forever running loop to allow all enthusiasts to finish
@@ -64,7 +64,7 @@ void *supplier(void *arg){
 
 void *enthusiasts(void *arg){
     int *id_ptr = (int *)arg;
-    int id = *id_ptr;
+    int id = *id_ptr; 
     int enthusiast_num = id + 1; // tracker for the current enthusiast
 
     unsigned int seed = time(NULL) + id; // random seed per thread
